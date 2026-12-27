@@ -29,6 +29,7 @@ public class Items
     public static final RegistryObject<Item> MOLD_BLOCK = register("mold_block", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> MOLD_BRICK = register("mold_brick", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> MOLD_PIPE_FRAME = register("mold_pipe_frame", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> MOLD_INSULATOR = register("mold_insulator", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> UNFIRED_CERAMIC_INSULATOR = register("insulator/unfired_ceramic");
     public static final RegistryObject<Item> CERAMIC_INSULATOR = register("insulator/ceramic");

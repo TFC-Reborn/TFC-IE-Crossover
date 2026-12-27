@@ -40,6 +40,7 @@ public class CreativeTabs
         accept(out, Items.MOLD_BLOCK);
         accept(out, Items.MOLD_BRICK);
         accept(out, Items.MOLD_PIPE_FRAME);
+        accept(out, Items.MOLD_INSULATOR);
         accept(out, Items.UNFIRED_CERAMIC_INSULATOR);
         accept(out, Items.CERAMIC_INSULATOR);
         accept(out, Items.GLASS_INSULATOR);

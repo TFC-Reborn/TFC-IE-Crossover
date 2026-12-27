@@ -21,9 +21,9 @@
 
   "item.tfc_ie_addon.mold_sheet": "Metal Press Mold: Sheet",
   "item.tfc_ie_addon.mold_block": "Metal Press Mold: Block",
-
   "item.tfc_ie_addon.mold_brick": "Metal Press Mold: Brick",
   "item.tfc_ie_addon.mold_pipe_frame": "Metal Press Mold: Pipe Frame",
+  "item.tfc_ie_addon.mold_insulator": "Metal Press Mold: Insulator",
 
   "item.tfc_ie_addon.insulator.unfired_ceramic": "Unfired Ceramic Insulator",
   "item.tfc_ie_addon.insulator.ceramic": "Ceramic Insulator",

@@ -11,6 +11,9 @@
     "immersiveengineering:mold_packing_9",
     "immersiveengineering:mold_unpacking",
     "tfc_ie_addon:mold_sheet",
-    "tfc_ie_addon:mold_block"
+    "tfc_ie_addon:mold_block",
+    "tfc_ie_addon:mold_brick",
+    "tfc_ie_addon:mold_pipe_frame",
+    "tfc_ie_addon:mold_insulator"
   ]
 }

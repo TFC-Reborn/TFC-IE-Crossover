@@ -1,0 +1,14 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "type": "immersiveengineering:metal_press",
+  "mold": "tfc_ie_addon:mold_insulator",
+  "input": {
+    "base_ingredient": {
+      "tag": "forge:storage_blocks/clay"
+    }
+  },
+  "result": {
+    "item": "tfc_ie_addon:insulator/unfired_ceramic"
+  },
+  "energy": 4800
+}
