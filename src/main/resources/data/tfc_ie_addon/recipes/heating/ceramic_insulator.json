@@ -1,0 +1,10 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfc_ie_addon:insulator/unfired_ceramic"
+  },
+  "result_item": {
+    "item": "tfc_ie_addon:insulator/ceramic"
+  },
+  "temperature": 1399
+}

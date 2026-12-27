@@ -1,0 +1,17 @@
+{
+  "type": "tfc:glassworking",
+  "operations": [
+    "iron",
+    "stretch",
+    "pinch",
+    "stretch",
+    "pinch",
+    "saw"
+  ],
+  "batch": {
+    "tag": "tfc:glass_batches"
+  },
+  "result": {
+    "item": "tfc_ie_addon:insulator/glass"
+  }
+}

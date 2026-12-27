@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "CSC",
+    "CSC"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/aluminum"
+    },
+    "C": {
+      "item": "tfc_ie_addon:insulator/ceramic"
+    }
+  },
+  "result": {
+    "item": "immersiveengineering:connector_hv",
+    "count": 4
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "CRC"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "S": {
+      "tag": "forge:rods/electrum"
+    },
+    "C": {
+      "item": "tfc_ie_addon:insulator/ceramic"
+    }
+  },
+  "result": {
+    "item": "immersiveengineering:connector_redstone",
+    "count": 4
+  }
+}

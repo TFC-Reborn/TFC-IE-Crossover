@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "CSC"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/electrum"
+    },
+    "C": {
+      "item": "tfc_ie_addon:insulator/ceramic"
+    }
+  },
+  "result": {
+    "item": "immersiveengineering:connector_mv_relay",
+    "count": 8
+  }
+}

@@ -38,6 +38,11 @@ public class CreativeTabs
         accept(out, Items.HAMMER_HEAD);
         accept(out, Items.MOLD_SHEET);
         accept(out, Items.MOLD_BLOCK);
+        accept(out, Items.MOLD_BRICK);
+        accept(out, Items.MOLD_PIPE_FRAME);
+        accept(out, Items.UNFIRED_CERAMIC_INSULATOR);
+        accept(out, Items.CERAMIC_INSULATOR);
+        accept(out, Items.GLASS_INSULATOR);
         accept(out, Items.DRILLHEAD_BLACK_STEEL);
         accept(out, Items.DRILLHEAD_BLUE_STEEL);
         accept(out, Items.DRILLHEAD_RED_STEEL);
