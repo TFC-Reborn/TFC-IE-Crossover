@@ -1,10 +1,13 @@
 package com.nmagpie.tfc_ie_addon.util;
 
+import com.nmagpie.tfc_ie_addon.common.blocks.Blocks;
 import java.util.Locale;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import com.nmagpie.tfc_ie_addon.common.blocks.Blocks;
+import net.dries007.tfc.common.TFCArmorMaterials;
+import net.dries007.tfc.common.TFCTiers;
+import net.dries007.tfc.util.registry.RegistryMetal;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.BlockItem;
@@ -20,51 +23,18 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.util.NonNullFunction;
 
-import net.dries007.tfc.common.TFCArmorMaterials;
-import net.dries007.tfc.common.TFCTiers;
-import net.dries007.tfc.util.registry.RegistryMetal;
-
 @MethodsReturnNonnullByDefault
 public enum IEMetal implements RegistryMetal
 {
-    ELECTRUM(
-        0xFCB74A,
-        MapColor.COLOR_YELLOW,
-        Rarity.EPIC,
-        TFCTiers.WROUGHT_IRON,
-        TFCArmorMaterials.WROUGHT_IRON,
-        net.dries007.tfc.util.Metal.Tier.TIER_IV),
+    ELECTRUM(0xFCB74A, MapColor.COLOR_YELLOW, Rarity.EPIC, TFCTiers.WROUGHT_IRON, TFCArmorMaterials.WROUGHT_IRON, net.dries007.tfc.util.Metal.Tier.TIER_IV),
 
-    CONSTANTAN(
-        0xEC8068,
-        MapColor.COLOR_ORANGE,
-        Rarity.EPIC,
-        TFCTiers.STEEL,
-        TFCArmorMaterials.STEEL,
-        net.dries007.tfc.util.Metal.Tier.TIER_IV),
+    CONSTANTAN(0xEC8068, MapColor.COLOR_ORANGE, Rarity.EPIC, TFCTiers.STEEL, TFCArmorMaterials.STEEL, net.dries007.tfc.util.Metal.Tier.TIER_IV),
 
-    ALUMINUM(
-        0xCCC1BC,
-        MapColor.CLAY,
-        Rarity.COMMON,
-        TFCTiers.BRONZE,
-        TFCArmorMaterials.BRONZE,
-        net.dries007.tfc.util.Metal.Tier.TIER_I),
+    ALUMINUM(0xCCC1BC, MapColor.CLAY, Rarity.COMMON, TFCTiers.BRONZE, TFCArmorMaterials.BRONZE, net.dries007.tfc.util.Metal.Tier.TIER_I),
 
-    LEAD(
-        0x433F4D,
-        MapColor.TERRACOTTA_BLUE,
-        Rarity.RARE,
-        TFCTiers.BLACK_BRONZE,
-        TFCArmorMaterials.WROUGHT_IRON,
-        net.dries007.tfc.util.Metal.Tier.TIER_III),
+    LEAD(0x433F4D, MapColor.TERRACOTTA_BLUE, Rarity.RARE, TFCTiers.BLACK_BRONZE, TFCArmorMaterials.WROUGHT_IRON, net.dries007.tfc.util.Metal.Tier.TIER_III),
 
-    URANIUM(0x738A6C,
-        MapColor.TERRACOTTA_GREEN,
-        Rarity.EPIC,
-        TFCTiers.STEEL,
-        TFCArmorMaterials.STEEL,
-        net.dries007.tfc.util.Metal.Tier.TIER_IV);
+    URANIUM(0x738A6C, MapColor.TERRACOTTA_GREEN, Rarity.EPIC, TFCTiers.STEEL, TFCArmorMaterials.STEEL, net.dries007.tfc.util.Metal.Tier.TIER_IV);
 
     private final String serializedName;
     private final int color;
@@ -135,8 +105,7 @@ public enum IEMetal implements RegistryMetal
 
     public enum ItemType
     {
-        SHEET(metal -> new Item(new Item.Properties())),
-        DOUBLE_INGOT(metal -> new Item(new Item.Properties()));
+        SHEET(metal -> new Item(new Item.Properties())), DOUBLE_INGOT(metal -> new Item(new Item.Properties()));
 
         private final NonNullFunction<IEMetal, Item> itemFactory;
 
@@ -153,9 +122,13 @@ public enum IEMetal implements RegistryMetal
 
     public enum BlockType
     {
-        BLOCK(metal -> new Block(BlockBehaviour.Properties.of().mapColor(metal.mapColor()).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))),
-        BLOCK_SLAB(metal -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(metal.mapColor()).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))),
-        BLOCK_STAIRS(metal -> new StairBlock(() -> metal.getFullBlock().get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(metal.mapColor()).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL)));
+        BLOCK(metal -> new Block(BlockBehaviour.Properties.of().mapColor(metal.mapColor()).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                .requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))), BLOCK_SLAB(
+                        metal -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(metal.mapColor()).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                                .requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))), BLOCK_STAIRS(
+                                        metal -> new StairBlock(() -> metal.getFullBlock().get().defaultBlockState(),
+                                                BlockBehaviour.Properties.of().mapColor(metal.mapColor()).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                                                        .requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL)));
 
         private final Function<RegistryMetal, Block> blockFactory;
         private final BiFunction<Block, Item.Properties, ? extends BlockItem> blockItemFactory;
@@ -188,8 +161,7 @@ public enum IEMetal implements RegistryMetal
             if (this == BLOCK_SLAB || this == BLOCK_STAIRS)
             {
                 return BLOCK.createName(metal) + (this == BLOCK_SLAB ? "_slab" : "_stairs");
-            }
-            else
+            } else
             {
                 return "metal/" + serializedName + "/" + metal.getSerializedName();
             }

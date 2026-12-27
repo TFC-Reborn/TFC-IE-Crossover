@@ -1,8 +1,8 @@
 package com.nmagpie.tfc_ie_addon.world.feature;
 
-import java.util.function.Function;
 import com.mojang.serialization.Codec;
 import com.nmagpie.tfc_ie_addon.TFC_IE_Addon;
+import java.util.function.Function;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraftforge.registries.DeferredRegister;

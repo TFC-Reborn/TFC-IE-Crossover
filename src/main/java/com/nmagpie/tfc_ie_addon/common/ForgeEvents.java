@@ -2,12 +2,11 @@ package com.nmagpie.tfc_ie_addon.common;
 
 import com.nmagpie.tfc_ie_addon.TFC_IE_Addon;
 import com.nmagpie.tfc_ie_addon.util.IEHeatHandler;
+import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-
-import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
 
 public class ForgeEvents
 {

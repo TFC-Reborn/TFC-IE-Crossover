@@ -1,11 +1,11 @@
 package com.nmagpie.tfc_ie_addon.client;
 
-import java.util.Objects;
-import java.util.stream.Stream;
 import blusunrize.immersiveengineering.api.ManualHelper;
 import com.nmagpie.tfc_ie_addon.TFC_IE_Addon;
 import com.nmagpie.tfc_ie_addon.common.blocks.Blocks;
 import com.nmagpie.tfc_ie_addon.config.Config;
+import java.util.Objects;
+import java.util.stream.Stream;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.material.Fluid;
@@ -32,9 +32,9 @@ public class ClientEvents
         // Render Types
         final RenderType cutout = RenderType.cutout();
 
-        Stream.of(Blocks.SMALL_BAUXITE, Blocks.SMALL_GALENA, Blocks.SMALL_URANINITE, Blocks.BUDDING_QUARTZ, Blocks.QUARTZ_BLOCK,
-            Blocks.QUARTZ_CLUSTER, Blocks.LARGE_QUARTZ_BUD, Blocks.MEDIUM_QUARTZ_BUD, Blocks.SMALL_QUARTZ_BUD
-        ).forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
+        Stream.of(Blocks.SMALL_BAUXITE, Blocks.SMALL_GALENA, Blocks.SMALL_URANINITE, Blocks.BUDDING_QUARTZ, Blocks.QUARTZ_BLOCK, Blocks.QUARTZ_CLUSTER,
+                Blocks.LARGE_QUARTZ_BUD, Blocks.MEDIUM_QUARTZ_BUD, Blocks.SMALL_QUARTZ_BUD)
+                .forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
 
         Blocks.BAUXITE_ORES.values().forEach(map -> map.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout)));
         Blocks.GALENA_ORES.values().forEach(map -> map.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout)));

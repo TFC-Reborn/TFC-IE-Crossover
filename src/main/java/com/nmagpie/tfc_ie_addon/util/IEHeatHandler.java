@@ -4,13 +4,12 @@ import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
 import com.nmagpie.tfc_ie_addon.config.Config;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import net.dries007.tfc.common.capabilities.heat.HeatCapability;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
-
-import net.dries007.tfc.common.capabilities.heat.HeatCapability;
 
 public class IEHeatHandler
 {
@@ -26,8 +25,7 @@ public class IEHeatHandler
         @Override
         public int doHeatTick(int energyAvailable, boolean redstone)
         {
-            return blockEntity.getCapability(HeatCapability.BLOCK_CAPABILITY).map(handler ->
-            {
+            return blockEntity.getCapability(HeatCapability.BLOCK_CAPABILITY).map(handler -> {
                 int FEPerTick = Config.SERVER.crucibleExternalHeaterFEPerTick.get();
                 if (energyAvailable >= FEPerTick && !redstone)
                 {

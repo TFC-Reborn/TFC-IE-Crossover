@@ -3,6 +3,9 @@ package com.nmagpie.tfc_ie_addon.mixin;
 import blusunrize.immersiveengineering.api.energy.IRotationAcceptor;
 import blusunrize.immersiveengineering.api.utils.CapabilityReference;
 import com.nmagpie.tfc_ie_addon.config.Config;
+import net.dries007.tfc.common.blockentities.rotation.WindmillBlockEntity;
+import net.dries007.tfc.common.blocks.rotation.WindmillBlock;
+import net.dries007.tfc.util.rotation.Rotation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -15,10 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.dries007.tfc.common.blockentities.rotation.WindmillBlockEntity;
-import net.dries007.tfc.common.blocks.rotation.WindmillBlock;
-import net.dries007.tfc.util.rotation.Rotation;
-
 @Mixin(WindmillBlockEntity.class)
 public abstract class WindmillBlockEntityMixin extends BlockEntity
 {
@@ -28,14 +27,12 @@ public abstract class WindmillBlockEntityMixin extends BlockEntity
     }
 
     @Unique
-    private final CapabilityReference<IRotationAcceptor> tfc_ie$outputCap = CapabilityReference.forNeighbor(
-        ((WindmillBlockEntity) (Object) this), IRotationAcceptor.CAPABILITY, tfc_ie$getFacing()
-    );
+    private final CapabilityReference<IRotationAcceptor> tfc_ie$outputCap = CapabilityReference.forNeighbor(((WindmillBlockEntity) (Object) this),
+            IRotationAcceptor.CAPABILITY, tfc_ie$getFacing());
 
     @Unique
-    private final CapabilityReference<IRotationAcceptor> tfc_ie$reverseOutputCap = CapabilityReference.forNeighbor(
-        ((WindmillBlockEntity) (Object) this), IRotationAcceptor.CAPABILITY, tfc_ie$getFacing().getOpposite()
-    );
+    private final CapabilityReference<IRotationAcceptor> tfc_ie$reverseOutputCap = CapabilityReference.forNeighbor(((WindmillBlockEntity) (Object) this),
+            IRotationAcceptor.CAPABILITY, tfc_ie$getFacing().getOpposite());
 
     @Unique
     private Direction tfc_ie$getFacing()

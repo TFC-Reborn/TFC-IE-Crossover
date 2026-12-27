@@ -1,20 +1,20 @@
 package com.nmagpie.tfc_ie_addon.compat.patchouli.component;
 
 import javax.annotation.Nonnull;
+import net.dries007.tfc.compat.patchouli.PatchouliIntegration;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import vazkii.patchouli.api.IComponentRenderContext;
 
-import net.dries007.tfc.compat.patchouli.PatchouliIntegration;
-
 public abstract class TriInputOutputComponent<T extends Recipe<?>> extends TriRecipeComponent<T>
 {
     @Override
     public void render(@Nonnull GuiGraphics graphics, @Nonnull IComponentRenderContext context, float partialTicks, int mouseX, int mouseY)
     {
-        if (recipe == null || recipe2 == null || recipe3 == null) return;
+        if (recipe == null || recipe2 == null || recipe3 == null)
+            return;
 
         renderSetup(graphics);
 

@@ -1,11 +1,12 @@
 package com.nmagpie.tfc_ie_addon.world.feature;
 
-import java.util.List;
-import java.util.function.Predicate;
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.nmagpie.tfc_ie_addon.common.blocks.BuddingQuartzBlock;
+import java.util.List;
+import java.util.function.Predicate;
+import net.dries007.tfc.util.Helpers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -23,10 +24,9 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.FluidState;
 
-import net.dries007.tfc.util.Helpers;
-
 /**
- * {@link net.dries007.tfc.world.feature.TFCGeodeFeature but with filling configuration and placement}
+ * {@link net.dries007.tfc.world.feature.TFCGeodeFeature but with filling
+ * configuration and placement}
  */
 
 public class GeodeFeature extends Feature<GeodeConfig>
@@ -72,7 +72,8 @@ public class GeodeFeature extends Feature<GeodeConfig>
             if (found.isAir() || Helpers.isBlock(found, BlockTags.GEODE_INVALID_BLOCKS))
             {
                 ++invalid;
-                if (invalid > 1) return false;
+                if (invalid > 1)
+                    return false;
             }
             list.add(Pair.of(offsetPos, pointOffset.sample(random)));
         }
@@ -86,20 +87,17 @@ public class GeodeFeature extends Feature<GeodeConfig>
                 crackBlocks.add(origin.offset(dist, 7, 0));
                 crackBlocks.add(origin.offset(dist, 5, 0));
                 crackBlocks.add(origin.offset(dist, 1, 0));
-            }
-            else if (type == 1)
+            } else if (type == 1)
             {
                 crackBlocks.add(origin.offset(0, 7, dist));
                 crackBlocks.add(origin.offset(0, 5, dist));
                 crackBlocks.add(origin.offset(0, 1, dist));
-            }
-            else if (type == 2)
+            } else if (type == 2)
             {
                 crackBlocks.add(origin.offset(dist, 7, dist));
                 crackBlocks.add(origin.offset(dist, 5, dist));
                 crackBlocks.add(origin.offset(dist, 1, dist));
-            }
-            else
+            } else
             {
                 crackBlocks.add(origin.offset(0, 7, 0));
                 crackBlocks.add(origin.offset(0, 5, 0));
@@ -141,12 +139,10 @@ public class GeodeFeature extends Feature<GeodeConfig>
                             level.scheduleTick(relativePos, fluid.getType(), 0);
                         }
                     }
-                }
-                else if (pointAt >= fillLimit)
+                } else if (pointAt >= fillLimit)
                 {
                     this.safeSetBlock(level, pos, config.filling().getRandomValue(random).orElse(Blocks.AIR.defaultBlockState()), predicate);
-                }
-                else if (pointAt >= innerLimit)
+                } else if (pointAt >= innerLimit)
                 {
                     boolean flag1 = (double) random.nextFloat() < 0.083D;
 
@@ -156,12 +152,10 @@ public class GeodeFeature extends Feature<GeodeConfig>
                     {
                         list2.add(pos.immutable());
                     }
-                }
-                else if (pointAt >= middleLimit)
+                } else if (pointAt >= middleLimit)
                 {
                     this.safeSetBlock(level, pos, config.middle(), predicate);
-                }
-                else if (pointAt >= outerLimit)
+                } else if (pointAt >= outerLimit)
                 {
                     this.safeSetBlock(level, pos, config.outer(), predicate);
                 }

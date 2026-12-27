@@ -10,7 +10,8 @@ public class ModCauldronInteractions
 {
     public static void registerCauldronInteractions()
     {
-        Items.METAL_FLUID_BUCKETS.values().forEach(reg -> CauldronInteractions.registerForVanillaCauldrons(reg.get(), CauldronInteractions::interactWithBucket));
+        Items.METAL_FLUID_BUCKETS.values()
+                .forEach(reg -> CauldronInteractions.registerForVanillaCauldrons(reg.get(), CauldronInteractions::interactWithBucket));
 
         Blocks.METAL_CAULDRONS.forEach((metal, reg) -> CauldronInteractions.registerCauldronBlock(reg.get(), Fluids.METALS.get(metal).source().get()));
     }

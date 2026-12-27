@@ -1,13 +1,15 @@
 package com.nmagpie.tfc_ie_addon.common;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
 import com.nmagpie.tfc_ie_addon.TFC_IE_Addon;
 import com.nmagpie.tfc_ie_addon.common.blocks.Blocks;
 import com.nmagpie.tfc_ie_addon.common.items.Items;
 import com.nmagpie.tfc_ie_addon.util.IEMetal;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.dries007.tfc.common.blocks.rock.Ore;
+import net.dries007.tfc.common.blocks.rock.Rock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -16,9 +18,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.RegistryObject;
-
-import net.dries007.tfc.common.blocks.rock.Ore;
-import net.dries007.tfc.common.blocks.rock.Rock;
 
 @SuppressWarnings({"unused", "SameParameterValue"})
 public class CreativeTabs
@@ -29,11 +28,8 @@ public class CreativeTabs
 
     private static RegistryObject<CreativeModeTab> register(String name, Supplier<ItemStack> icon, CreativeModeTab.DisplayItemsGenerator displayItems)
     {
-        return CREATIVE_TABS.register(name, () -> CreativeModeTab.builder()
-            .icon(icon)
-            .title(Component.translatable("tfc_ie_addon.creative_tab." + name))
-            .displayItems(displayItems)
-            .build());
+        return CREATIVE_TABS.register(name, () -> CreativeModeTab.builder().icon(icon).title(Component.translatable("tfc_ie_addon.creative_tab." + name))
+                .displayItems(displayItems).build());
     }
 
     private static void fillTab(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output out)

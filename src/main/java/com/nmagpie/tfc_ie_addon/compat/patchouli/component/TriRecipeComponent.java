@@ -1,20 +1,23 @@
 package com.nmagpie.tfc_ie_addon.compat.patchouli.component;
 
-import java.util.function.UnaryOperator;
 import com.google.gson.annotations.SerializedName;
+import java.util.function.UnaryOperator;
 import javax.annotation.Nullable;
+import net.dries007.tfc.compat.patchouli.component.CustomComponent;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import vazkii.patchouli.api.IVariable;
 
-import net.dries007.tfc.compat.patchouli.component.CustomComponent;
-
 public abstract class TriRecipeComponent<T extends Recipe<?>> extends CustomComponent
 {
-    @Nullable protected transient T recipe, recipe2, recipe3;
-    @SerializedName("recipe") String recipeName;
-    @SerializedName("recipe2") String recipeName2;
-    @SerializedName("recipe3") String recipeName3;
+    @Nullable
+    protected transient T recipe, recipe2, recipe3;
+    @SerializedName("recipe")
+    String recipeName;
+    @SerializedName("recipe2")
+    String recipeName2;
+    @SerializedName("recipe3")
+    String recipeName3;
 
     @Override
     public void build(int componentX, int componentY, int pageNum)

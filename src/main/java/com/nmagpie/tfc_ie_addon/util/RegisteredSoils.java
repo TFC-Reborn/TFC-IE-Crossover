@@ -1,12 +1,11 @@
 package com.nmagpie.tfc_ie_addon.util;
 
 import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
+import net.dries007.tfc.TerraFirmaCraft;
+import net.dries007.tfc.common.blocks.soil.SoilBlockType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-
-import net.dries007.tfc.TerraFirmaCraft;
-import net.dries007.tfc.common.blocks.soil.SoilBlockType;
 
 public class RegisteredSoils
 {

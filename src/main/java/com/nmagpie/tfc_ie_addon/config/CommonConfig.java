@@ -1,7 +1,7 @@
 package com.nmagpie.tfc_ie_addon.config;
 
-import java.util.function.Function;
 import com.nmagpie.tfc_ie_addon.TFC_IE_Addon;
+import java.util.function.Function;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.ForgeConfigSpec.Builder;
 
@@ -15,7 +15,8 @@ public class CommonConfig
 
         innerBuilder.push("compat");
 
-        enableImmersivePetorlumCompat = builder.apply("enableImmersivePetorlumCompat").comment("Only takes effect if Immersive Petroleum is installed.").define("enableImmersivePetorlumCompat", true);
+        enableImmersivePetorlumCompat = builder.apply("enableImmersivePetorlumCompat").comment("Only takes effect if Immersive Petroleum is installed.")
+                .define("enableImmersivePetorlumCompat", true);
 
         innerBuilder.pop();
     }

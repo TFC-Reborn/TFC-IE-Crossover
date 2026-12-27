@@ -1,9 +1,10 @@
 package com.nmagpie.tfc_ie_addon.mixin;
 
+import com.nmagpie.tfc_ie_addon.common.items.Items;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import com.nmagpie.tfc_ie_addon.common.items.Items;
+import net.dries007.tfc.common.capabilities.glass.GlassOperation;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,8 +14,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import net.dries007.tfc.common.capabilities.glass.GlassOperation;
 
 @Mixin(GlassOperation.class)
 public abstract class GlassOperationMixin

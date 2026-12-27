@@ -1,8 +1,11 @@
 package com.nmagpie.tfc_ie_addon.mixin;
 
-import java.util.Objects;
 import blusunrize.immersiveengineering.api.crafting.FluidTagInput;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.IngredientFluidStack;
+import java.util.Objects;
+import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.capabilities.Capabilities;
+import net.dries007.tfc.util.Helpers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
@@ -14,10 +17,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.capabilities.Capabilities;
-import net.dries007.tfc.util.Helpers;
 
 @Mixin(IngredientFluidStack.class)
 public abstract class IngredientFluidStackMixin
@@ -33,10 +32,8 @@ public abstract class IngredientFluidStackMixin
     public void getItems(CallbackInfoReturnable<ItemStack[]> cir)
     {
         if (cachedStacks == null)
-            cachedStacks = fluidTagInput.getMatchingFluidStacks()
-                .stream()
-                .flatMap(fluid -> Helpers.streamAllTagValues(TFCTags.Items.FLUID_ITEM_INGREDIENT_EMPTY_CONTAINERS, ForgeRegistries.ITEMS)
-                    .map(item -> {
+            cachedStacks = fluidTagInput.getMatchingFluidStacks().stream()
+                    .flatMap(fluid -> Helpers.streamAllTagValues(TFCTags.Items.FLUID_ITEM_INGREDIENT_EMPTY_CONTAINERS, ForgeRegistries.ITEMS).map(item -> {
                         final ItemStack stack = new ItemStack(item);
                         final IFluidHandlerItem fluidHandler = Helpers.getCapability(stack, Capabilities.FLUID_ITEM);
                         if (fluidHandler != null)
@@ -47,9 +44,7 @@ public abstract class IngredientFluidStackMixin
                                 return fluidHandler.getContainer();
                         }
                         return null;
-                    }))
-                .filter(Objects::nonNull)
-                .toArray(ItemStack[]::new);
+                    })).filter(Objects::nonNull).toArray(ItemStack[]::new);
         cir.setReturnValue(cachedStacks);
     }
 }
