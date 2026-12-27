@@ -115,8 +115,6 @@ minecraft {
 
             jvmArgs("-Xmx4G", "-Xms4G")
 
-            jvmArg("-XX:+AllowEnhancedClassRedefinition")
-
             mods.create(modId) {
                 source(sourceSets.main.get())
             }
